@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexGen | Build Guides</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">NexGen</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="components.html">Components</a></li>
+                <li><a href="guides.html" class="active">Build Guides</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="animate-load">
+        <h1 class="page-title mb-10">Build Configurator</h1>
+        <p class="page-subtitle">Select your base tier and add premium upgrades.</p>
+        
+        <div class="form-container config-container">
+            <fieldset class="builder-fieldset">
+                <legend class="builder-legend">1. Core Platform (CPU, Motherboard, RAM)</legend>
+                <label for="baseBuild">Select Platform:</label>
+                <select id="baseBuild" class="builder-select">
+                    <option value="600">Budget Starter (i5-13400F, 16GB DDR5) - $600</option>
+                    <option value="900">Mid-Range (Ryzen 5 7600X, 32GB DDR5) - $900</option>
+                    <option value="1400">Enthusiast (i9-14900K, 64GB DDR5) - $1,400</option>
+                </select>
+            </fieldset>
+
+            <fieldset class="builder-fieldset">
+                <legend class="builder-legend">2. Graphics Card (GPU)</legend>
+                <label for="gpuSelect">Select GPU:</label>
+                <select id="gpuSelect" class="builder-select">
+                    <option value="300">NVIDIA RTX 4060 8GB (+ $300)</option>
+                    <option value="600">NVIDIA RTX 4070 SUPER 12GB (+ $600)</option>
+                    <option value="1000">NVIDIA RTX 4080 SUPER 16GB (+ $1,000)</option>
+                    <option value="1600">NVIDIA RTX 4090 24GB (+ $1,600)</option>
+                </select>
+            </fieldset>
+
+            <fieldset class="builder-fieldset">
+                <legend class="builder-legend">3. CPU Cooling System</legend>
+                <label for="coolingSelect">Select Cooler Type:</label>
+                <select id="coolingSelect" class="builder-select">
+                    <option value="50">Standard Air Cooler (+ $50)</option>
+                    <option value="120">240mm AIO Liquid Cooler (+ $120)</option>
+                    <option value="180">360mm Premium AIO Liquid Cooler (+ $180)</option>
+                    <option value="400">Custom Hardline Water Loop (+ $400)</option>
+                </select>
+            </fieldset>
+
+            <fieldset class="builder-fieldset">
+                <legend class="builder-legend">4. Case Fans & Lighting</legend>
+                <label for="fanCount">Number of RGB Case Fans ($30 per fan):</label>
+                <input type="number" id="fanCount" value="3" min="0" max="10" class="builder-input">
+            </fieldset>
+
+            <div class="price-display-box">
+                <h2>Estimated Total: <br><span id="totalPriceDisplay">$1,040</span></h2>
+            </div>
+        </div>
+
+        <h2 class="page-title mt-50">Pre-Configured Tiers</h2>
+        
+        <section class="tier-panel card">
+            <div class="tier-info tier-budget">
+                <h3>Starter / Esports</h3>
+                <ul>
+                    <li>Intel Core i5-13400F</li>
+                    <li>NVIDIA RTX 4060 8GB</li>
+                    <li>16GB DDR5 5200MHz RAM</li>
+                    <li>1TB NVMe Gen4 SSD</li>
+                </ul>
+            </div>
+            <div class="tier-action">
+                <div class="tier-price">$899</div>
+                <a href="contact.php" class="btn">Request Build</a>
+            </div>
+        </section>
+
+        <section class="tier-panel card">
+            <div class="tier-info tier-mid">
+                <h3>1440p Sweet Spot</h3>
+                <ul>
+                    <li>AMD Ryzen 5 7600X</li>
+                    <li>NVIDIA RTX 4070 SUPER 12GB</li>
+                    <li>32GB DDR5 6000MHz RAM</li>
+                    <li>2TB NVMe Gen4 SSD</li>
+                </ul>
+            </div>
+            <div class="tier-action">
+                <div class="tier-price">$1,499</div>
+                <a href="contact.php" class="btn">Request Build</a>
+            </div>
+        </section>
+
+        <section class="tier-panel card">
+            <div class="tier-info tier-extreme">
+                <h3>4K Ultimate Rig</h3>
+                <ul>
+                    <li>Intel Core i9-14900K</li>
+                    <li>NVIDIA RTX 4090 24GB</li>
+                    <li>64GB DDR5 6400MHz RAM</li>
+                    <li>4TB Gen5 NVMe Storage</li>
+                </ul>
+            </div>
+            <div class="tier-action">
+                <div class="tier-price">$3,999</div>
+                <a href="contact.php" class="btn">Request Build</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 NexGen Custom PCs. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

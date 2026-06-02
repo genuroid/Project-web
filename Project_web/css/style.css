@@ -1,0 +1,448 @@
+/* =========================================
+   - Universal Reset
+   - ::selection (Pseudo-element)
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+::selection {
+    background-color: #00e5ff;
+    color: #111;
+}
+
+/* =========================================
+   BACKGROUND, GRADIENT & COLORS (HEX, RGB, RGBA)
+========================================= */
+body {
+    background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #004d40);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =========================================
+   POSITIONING (Fixed) & FLEXBOX
+========================================= */
+header {
+    background-color: rgba(15, 32, 39, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: padding 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease;
+    padding: 10px 0;
+}
+
+header.scrolled {
+    padding: 0;
+    background-color: rgba(10, 20, 25, 0.9);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #00e5ff;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.logo::after {
+    content: "™";
+    font-size: 12px;
+    vertical-align: super;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+nav ul li a {
+    color: #f1f1f1;
+    text-decoration: none;
+    font-size: 16px;
+    position: relative;
+    transition: color 0.3s ease;
+    padding-bottom: 5px;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #00e5ff;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 8px #00e5ff;
+}
+
+nav ul li a:hover::after, nav ul li a.active::after {
+    width: 100%;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    color: #00e5ff;
+}
+
+main {
+    margin-top: 100px;
+    padding: 20px;
+    flex: 1;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+}
+
+/* =========================================
+   ANIMATION & TRANSFORM
+========================================= */
+@keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-load {
+    animation: fadeUp 0.8s ease-out forwards;
+}
+
+/* =========================================
+   GRID LAYOUT & CARDS
+========================================= */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.components-grid {
+    margin-bottom: 200px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border 0.4s ease, opacity 0.8s ease-out;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 229, 255, 0.3);
+    border: 1px solid rgba(0, 229, 255, 0.5);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #00e5ff;
+    margin-bottom: 10px;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ff0055;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.badge-cpu {
+    background: #ff7300;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+.btn {
+    display: inline-block;
+    padding: 10px 25px;
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+@keyframes neonPulse {
+    0% { box-shadow: 0 0 5px rgba(0, 229, 255, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(0, 229, 255, 0.8), 0 0 30px rgba(0, 114, 255, 0.6); }
+    100% { box-shadow: 0 0 5px rgba(0, 229, 255, 0.5); }
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    animation: neonPulse 1.5s infinite alternate;
+}
+
+/* =========================================
+   FORMS
+========================================= */
+.form-container {
+    background: rgba(15, 32, 39, 0.4);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.form-container-auth {
+    margin-top: 150px;
+}
+
+.config-container {
+    max-width: 800px;
+}
+
+fieldset {
+    border: 2px solid #00e5ff;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.builder-fieldset {
+    border-color: rgba(0, 229, 255, 0.5);
+}
+
+legend {
+    color: #00e5ff;
+    font-weight: bold;
+    padding: 0 10px;
+    font-size: 1.2rem;
+}
+
+.builder-legend {
+    color: #fff;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+input[type="text"], input[type="email"], input[type="number"], select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background: rgb(20, 20, 30);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    color: white;
+    outline: none;
+    transition: border 0.3s;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #00e5ff;
+}
+
+.builder-input {
+    width: 100%;
+    padding: 12px;
+    background: rgb(20, 20, 30);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 5px;
+}
+
+.builder-select {
+    width: 100%;
+    padding: 12px;
+    background: rgb(20, 20, 30);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    margin-bottom: 10px;
+    outline: none;
+}
+
+.builder-select:focus { border-color: #00e5ff; }
+
+/* =========================================
+   TIER PANELS & CONFIGURATOR
+========================================= */
+.price-display-box {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid #00e5ff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 25px;
+    box-shadow: inset 0 0 15px rgba(0, 229, 255, 0.2);
+    text-align: center;
+}
+
+.price-display-box h2 {
+    color: #fff;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+#totalPriceDisplay {
+    color: #00ff88;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.8);
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.tier-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 5px solid #00e5ff;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tier-panel:nth-of-type(1) { border-left-color: #00ff88; }
+.tier-panel:nth-of-type(2) { border-left-color: #00c6ff; }
+.tier-panel:nth-of-type(3) { border-left-color: #ff0055; }
+
+.tier-panel:hover {
+    transform: translateX(10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.tier-info h3 { font-size: 1.8rem; margin-bottom: 10px; color: #fff; }
+.tier-budget h3 { color: #00ff88; }
+.tier-mid h3 { color: #00c6ff; }
+.tier-extreme h3 { color: #ff0055; }
+
+.tier-info ul { list-style: none; color: #ccc; font-size: 0.95rem; line-height: 1.6; }
+.tier-info ul li::before { content: "▹"; color: #00e5ff; margin-right: 8px; font-weight: bold; }
+
+.tier-action { text-align: right; min-width: 150px; }
+.tier-price { font-size: 1.5rem; font-weight: bold; color: #fff; margin-bottom: 10px; }
+
+/* =========================================
+   SCROLL ANIMATIONS (Intersection Observer)
+========================================= */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger transition delays for cards */
+.card:nth-of-type(1) { transition-delay: 0s; }
+.card:nth-of-type(2) { transition-delay: 0.1s; }
+.card:nth-of-type(3) { transition-delay: 0.2s; }
+.card:nth-of-type(4) { transition-delay: 0.3s; }
+
+/* =========================================
+   UTILITY CLASSES (Replaces Inline Styles)
+========================================= */
+.text-center { text-align: center; }
+.mt-50 { margin-top: 50px; }
+.mb-10 { margin-bottom: 10px; }
+.mb-20 { margin-bottom: 20px; }
+.mb-30 { margin-bottom: 30px; }
+.mb-40 { margin-bottom: 40px; }
+.mb-50 { margin-bottom: 50px; }
+
+.hero-title { font-size: 3rem; margin-bottom: 20px; }
+.hero-subtitle { font-size: 1.2rem; color: #ccc; margin-bottom: 30px; }
+.page-title { margin-bottom: 30px; text-align: center; }
+.page-subtitle { color: #ccc; text-align: center; margin-bottom: 40px; }
+
+.about-box {
+    background: rgba(0,0,0,0.3);
+    padding: 30px;
+    border-radius: 10px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+.msg-error { color: #ff0055; text-align: center; }
+.msg-success { color: #00e5ff; text-align: center; }
+.alert-box { text-align: center; padding: 30px; }
+
+/* =========================================
+   FOOTER & RESPONSIVE DESIGN
+========================================= */
+footer {
+    background-color: #0f2027;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+@media only screen and (max-width: 768px) {
+    nav { flex-direction: column; gap: 15px; padding: 15px; }
+    nav ul { flex-wrap: wrap; justify-content: center; }
+    main { margin-top: 130px; }
+    .form-container { padding: 20px; }
+    .tier-panel { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .tier-action { text-align: left; width: 100%; }
+}
